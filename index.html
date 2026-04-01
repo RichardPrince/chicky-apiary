@@ -1,0 +1,1529 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Chicky's Apiary - Social Media Portfolio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      *,
+      *::before,
+      *::after {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      :root {
+        --honey-gold: #f5a623;
+        --honey-dark: #d4891c;
+        --honey-light: #fff3d6;
+        --amber: #e8920d;
+        --meadow: #5cb85c;
+        --meadow-dark: #3d8b3d;
+        --meadow-light: #8fd88f;
+        --sky-blue: #87ceeb;
+        --sky-mid: #a8dcf0;
+        --sky-light: #d6effa;
+        --cream: #fff8ee;
+        --warm-white: #fffdf7;
+        --hive-orange: #e8771a;
+        --brown-dark: #5d3a1a;
+        --brown-medium: #8b6914;
+        --text-primary: #3b2506;
+        --text-secondary: #6b5030;
+      }
+
+      html,
+      body {
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+        font-family: "Nunito", sans-serif;
+        color: var(--text-primary);
+      }
+
+      /* ============================================
+       SCENE
+       ============================================ */
+      .scene {
+        position: relative;
+        width: 100vw;
+        height: 100vh;
+        overflow: hidden;
+        background:
+          url("images/background.png") center bottom / cover no-repeat,
+          linear-gradient(
+            180deg,
+            #5aafd4 0%,
+            #6bb9e0 15%,
+            var(--sky-blue) 30%,
+            var(--sky-mid) 55%,
+            var(--sky-light) 75%
+          );
+      }
+
+      /* — Sun with rays — */
+      .sun {
+        position: absolute;
+        top: 4%;
+        right: 12%;
+        width: 100px;
+        height: 100px;
+        z-index: 1;
+      }
+      .sun-core {
+        position: absolute;
+        inset: 15px;
+        background: radial-gradient(
+          circle,
+          #fff9c4 0%,
+          #ffe566 40%,
+          #ffd02e 80%
+        );
+        border-radius: 50%;
+        box-shadow:
+          0 0 40px rgba(255, 220, 60, 0.5),
+          0 0 80px rgba(255, 200, 40, 0.25);
+        animation: sun-glow 4s ease-in-out infinite alternate;
+      }
+      .sun-rays {
+        position: absolute;
+        inset: 0;
+        animation: sun-rotate 30s linear infinite;
+      }
+      .sun-rays::before,
+      .sun-rays::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: conic-gradient(
+          from 0deg,
+          transparent 0deg,
+          rgba(255, 230, 100, 0.15) 5deg,
+          transparent 10deg,
+          transparent 30deg,
+          rgba(255, 230, 100, 0.15) 35deg,
+          transparent 40deg,
+          transparent 60deg,
+          rgba(255, 230, 100, 0.15) 65deg,
+          transparent 70deg,
+          transparent 90deg,
+          rgba(255, 230, 100, 0.15) 95deg,
+          transparent 100deg,
+          transparent 120deg,
+          rgba(255, 230, 100, 0.15) 125deg,
+          transparent 130deg,
+          transparent 150deg,
+          rgba(255, 230, 100, 0.15) 155deg,
+          transparent 160deg,
+          transparent 180deg,
+          rgba(255, 230, 100, 0.15) 185deg,
+          transparent 190deg,
+          transparent 210deg,
+          rgba(255, 230, 100, 0.15) 215deg,
+          transparent 220deg,
+          transparent 240deg,
+          rgba(255, 230, 100, 0.15) 245deg,
+          transparent 250deg,
+          transparent 270deg,
+          rgba(255, 230, 100, 0.15) 275deg,
+          transparent 280deg,
+          transparent 300deg,
+          rgba(255, 230, 100, 0.15) 305deg,
+          transparent 310deg,
+          transparent 330deg,
+          rgba(255, 230, 100, 0.15) 335deg,
+          transparent 340deg,
+          transparent 360deg
+        );
+        border-radius: 50%;
+      }
+      @keyframes sun-glow {
+        0% {
+          transform: scale(1);
+        }
+        100% {
+          transform: scale(1.06);
+        }
+      }
+      @keyframes sun-rotate {
+        0% {
+          transform: rotate(0deg);
+        }
+        100% {
+          transform: rotate(360deg);
+        }
+      }
+
+      /* — Clouds — */
+      .cloud {
+        position: absolute;
+        z-index: 2;
+        opacity: 0.9;
+      }
+      .cloud svg {
+        filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.03));
+      }
+      .cloud-1 {
+        top: 8%;
+        left: -200px;
+        animation: cloud-drift 38s linear infinite;
+      }
+      .cloud-2 {
+        top: 16%;
+        left: -180px;
+        animation: cloud-drift 48s linear infinite;
+        animation-delay: -18s;
+      }
+      .cloud-3 {
+        top: 4%;
+        left: -220px;
+        animation: cloud-drift 55s linear infinite;
+        animation-delay: -30s;
+        opacity: 0.75;
+      }
+      .cloud-4 {
+        top: 22%;
+        left: -160px;
+        animation: cloud-drift 42s linear infinite;
+        animation-delay: -8s;
+        opacity: 0.6;
+      }
+      @keyframes cloud-drift {
+        0% {
+          transform: translateX(0);
+        }
+        100% {
+          transform: translateX(calc(100vw + 300px));
+        }
+      }
+
+      /* ============================================
+       BUZZING BACKGROUND BEES (decorative)
+       ============================================ */
+      .buzz-bee {
+        position: absolute;
+        z-index: 12;
+        pointer-events: none;
+        opacity: 0.7;
+      }
+      .buzz-bee-1 {
+        top: 25%;
+        left: 5%;
+        animation: buzz-path-1 12s ease-in-out infinite;
+      }
+      .buzz-bee-2 {
+        top: 15%;
+        left: 30%;
+        animation: buzz-path-2 15s ease-in-out infinite;
+        animation-delay: -3s;
+      }
+      .buzz-bee-3 {
+        top: 35%;
+        right: 10%;
+        animation: buzz-path-3 11s ease-in-out infinite;
+        animation-delay: -7s;
+      }
+      .buzz-bee-4 {
+        top: 20%;
+        right: 25%;
+        animation: buzz-path-4 14s ease-in-out infinite;
+        animation-delay: -2s;
+      }
+      .buzz-bee-5 {
+        bottom: 35%;
+        left: 15%;
+        animation: buzz-path-5 13s ease-in-out infinite;
+        animation-delay: -5s;
+      }
+      .buzz-bee-6 {
+        bottom: 40%;
+        right: 15%;
+        animation: buzz-path-1 16s ease-in-out infinite;
+        animation-delay: -9s;
+      }
+      .buzz-bee-7 {
+        top: 40%;
+        left: 45%;
+        animation: buzz-path-2 10s ease-in-out infinite;
+        animation-delay: -4s;
+        opacity: 0.5;
+      }
+      .buzz-bee-8 {
+        bottom: 30%;
+        left: 60%;
+        animation: buzz-path-3 18s ease-in-out infinite;
+        animation-delay: -11s;
+        opacity: 0.4;
+      }
+      .buzz-bee-9 {
+        top: 30%;
+        right: 5%;
+        animation: buzz-path-4 9s ease-in-out infinite;
+        animation-delay: -1s;
+        opacity: 0.6;
+      }
+      .buzz-bee-10 {
+        bottom: 45%;
+        left: 35%;
+        animation: buzz-path-5 17s ease-in-out infinite;
+        animation-delay: -6s;
+        opacity: 0.5;
+      }
+
+      @keyframes buzz-path-1 {
+        0%,
+        100% {
+          transform: translate(0, 0) rotate(5deg);
+        }
+        20% {
+          transform: translate(40px, -30px) rotate(-3deg);
+        }
+        40% {
+          transform: translate(-20px, -50px) rotate(8deg);
+        }
+        60% {
+          transform: translate(60px, -20px) rotate(-5deg);
+        }
+        80% {
+          transform: translate(10px, 15px) rotate(3deg);
+        }
+      }
+      @keyframes buzz-path-2 {
+        0%,
+        100% {
+          transform: translate(0, 0) rotate(-3deg);
+        }
+        25% {
+          transform: translate(-35px, 25px) rotate(5deg);
+        }
+        50% {
+          transform: translate(50px, -35px) rotate(-7deg);
+        }
+        75% {
+          transform: translate(-15px, -15px) rotate(4deg);
+        }
+      }
+      @keyframes buzz-path-3 {
+        0%,
+        100% {
+          transform: translate(0, 0) rotate(2deg);
+        }
+        20% {
+          transform: translate(30px, 40px) rotate(-4deg);
+        }
+        40% {
+          transform: translate(-40px, 10px) rotate(6deg);
+        }
+        60% {
+          transform: translate(20px, -30px) rotate(-2deg);
+        }
+        80% {
+          transform: translate(-10px, 20px) rotate(5deg);
+        }
+      }
+      @keyframes buzz-path-4 {
+        0%,
+        100% {
+          transform: translate(0, 0);
+        }
+        30% {
+          transform: translate(-50px, -20px) rotate(4deg);
+        }
+        60% {
+          transform: translate(30px, 30px) rotate(-3deg);
+        }
+      }
+      @keyframes buzz-path-5 {
+        0%,
+        100% {
+          transform: translate(0, 0) rotate(-2deg);
+        }
+        25% {
+          transform: translate(45px, -15px) rotate(6deg);
+        }
+        50% {
+          transform: translate(-20px, -40px) rotate(-4deg);
+        }
+        75% {
+          transform: translate(35px, 10px) rotate(2deg);
+        }
+      }
+
+      /* Wing flap animation on each bee */
+      .buzz-bee .wing {
+        animation: wing-flap 0.15s ease-in-out infinite alternate;
+        transform-origin: center bottom;
+      }
+      .buzz-bee .wing-r {
+        animation-delay: 0.075s;
+      }
+      @keyframes wing-flap {
+        0% {
+          transform: rotate(-15deg) scaleY(0.9);
+        }
+        100% {
+          transform: rotate(15deg) scaleY(1.1);
+        }
+      }
+
+      /* ============================================
+       TITLE BANNER
+       ============================================ */
+      .site-header {
+        position: absolute;
+        top: 4%;
+        left: 50%;
+        transform: translateX(-50%);
+        z-index: 20;
+        text-align: center;
+      }
+      .title-banner {
+        background: linear-gradient(
+          135deg,
+          var(--honey-gold) 0%,
+          var(--amber) 50%,
+          var(--honey-dark) 100%
+        );
+        padding: 14px 48px 12px;
+        border-radius: 50px;
+        box-shadow:
+          0 4px 24px rgba(213, 137, 28, 0.4),
+          inset 0 2px 0 rgba(255, 255, 255, 0.3),
+          inset 0 -2px 0 rgba(0, 0, 0, 0.08);
+        border: 3px solid var(--honey-dark);
+      }
+      .title-banner h1 {
+        font-family: "Fredoka", sans-serif;
+        font-weight: 700;
+        font-size: clamp(1.5rem, 4vw, 2.6rem);
+        color: white;
+        text-shadow: 0 2px 4px rgba(93, 58, 26, 0.3);
+        letter-spacing: 0.02em;
+        line-height: 1.2;
+      }
+      .title-banner p {
+        font-family: "Nunito", sans-serif;
+        font-weight: 600;
+        font-size: clamp(0.75rem, 1.8vw, 1rem);
+        color: var(--honey-light);
+        margin-top: 2px;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+      }
+
+      /* ============================================
+       BEEKEEPER PLACEHOLDER
+       ============================================ */
+      .beekeeper {
+        position: absolute;
+        bottom: 10%;
+        left: calc(50% - 60px);
+        transform: translateX(-50%);
+        z-index: 15;
+        text-align: center;
+      }
+      .beekeeper-placeholder {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      /* ============================================
+       CLICKABLE BEES
+       ============================================ */
+      .bee {
+        position: absolute;
+        z-index: 20;
+        cursor: pointer;
+        text-decoration: none;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 6px;
+        transition: filter 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+        animation: bee-float-1 5s ease-in-out infinite;
+      }
+      .bee:hover {
+        animation-play-state: paused;
+        filter: drop-shadow(0 0 18px rgba(245, 166, 35, 0.6));
+      }
+      .bee:hover .bee-body {
+        transform: scale(1.12);
+      }
+      .bee:hover .bee-label {
+        opacity: 1;
+        transform: translateY(0);
+      }
+      .bee:focus-visible {
+        outline: 3px solid var(--honey-gold);
+        outline-offset: 8px;
+        border-radius: 50%;
+      }
+      .bee-body {
+        transition: transform 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+      }
+      .bee-label {
+        font-family: "Fredoka", sans-serif;
+        font-weight: 600;
+        font-size: 0.85rem;
+        color: var(--text-primary);
+        background: rgba(255, 248, 238, 0.95);
+        padding: 5px 16px;
+        border-radius: 20px;
+        box-shadow: 0 2px 10px rgba(93, 58, 26, 0.15);
+        white-space: nowrap;
+        opacity: 0;
+        transform: translateY(6px);
+        transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+        pointer-events: none;
+      }
+      .bee-1 {
+        left: 12%;
+        top: 22%;
+        animation-name: bee-float-1;
+        animation-duration: 5.5s;
+        animation-delay: 0s;
+      }
+      .bee-2 {
+        right: 18%;
+        top: 42%;
+        animation-name: bee-float-2;
+        animation-duration: 4.2s;
+        animation-delay: 0s;
+      }
+
+      .bee-3 {
+        left: 50%;
+        top: 18%;
+        transform: translateX(-50%);
+        animation-name: bee-float-3;
+        animation-duration: 4.8s;
+        animation-delay: 0s;
+      }
+
+      /* Independent flight paths for each bee */
+      @keyframes bee-float-1 {
+        0%,
+        100% {
+          transform: translate(0, 0) rotate(0deg);
+        }
+        12% {
+          transform: translate(14px, -18px) rotate(3deg);
+        }
+        28% {
+          transform: translate(-8px, -30px) rotate(-2deg);
+        }
+        45% {
+          transform: translate(18px, -12px) rotate(4deg);
+        }
+        62% {
+          transform: translate(-12px, -25px) rotate(-3deg);
+        }
+        78% {
+          transform: translate(6px, -8px) rotate(1.5deg);
+        }
+        90% {
+          transform: translate(-4px, -15px) rotate(-1deg);
+        }
+      }
+
+      @keyframes bee-float-3 {
+        0%,
+        100% {
+          transform: translateX(-50%) translate(0, 0) rotate(0deg);
+        }
+        15% {
+          transform: translateX(-50%) translate(-12px, -16px) rotate(-2.5deg);
+        }
+        30% {
+          transform: translateX(-50%) translate(10px, -28px) rotate(3deg);
+        }
+        48% {
+          transform: translateX(-50%) translate(-15px, -10px) rotate(-1.5deg);
+        }
+        65% {
+          transform: translateX(-50%) translate(18px, -22px) rotate(2deg);
+        }
+        80% {
+          transform: translateX(-50%) translate(-5px, -5px) rotate(-1deg);
+        }
+      }
+
+      @keyframes bee-float-2 {
+        0%,
+        100% {
+          transform: translate(0, 0) rotate(0deg);
+        }
+        10% {
+          transform: translate(-10px, 8px) rotate(-2deg);
+        }
+        25% {
+          transform: translate(15px, -14px) rotate(3.5deg);
+        }
+        40% {
+          transform: translate(-18px, -6px) rotate(-4deg);
+        }
+        55% {
+          transform: translate(8px, -20px) rotate(2deg);
+        }
+        70% {
+          transform: translate(-6px, 5px) rotate(-1.5deg);
+        }
+        85% {
+          transform: translate(12px, -10px) rotate(2.5deg);
+        }
+      }
+
+      /* ============================================
+       CLICKABLE HIVE
+       ============================================ */
+      .hive-link {
+        position: absolute;
+        bottom: 16%;
+        left: calc(50% - 5px);
+        transform: none;
+        z-index: 16;
+        cursor: pointer;
+        text-decoration: none;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 6px;
+        transition:
+          filter 0.25s cubic-bezier(0.4, 0, 0.2, 1),
+          transform 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+        animation: hive-breathe 3s ease-in-out infinite;
+      }
+      .hive-link:hover {
+        animation-play-state: paused;
+        filter: drop-shadow(0 0 22px rgba(232, 119, 26, 0.45));
+        transform: scale(1.06);
+      }
+      .hive-link:hover .hive-label {
+        opacity: 1;
+        transform: translateY(0);
+      }
+      .hive-link:focus-visible {
+        outline: 3px solid var(--hive-orange);
+        outline-offset: 8px;
+        border-radius: 12px;
+      }
+      .hive-label {
+        font-family: "Fredoka", sans-serif;
+        font-weight: 600;
+        font-size: 0.85rem;
+        color: var(--text-primary);
+        background: rgba(255, 248, 238, 0.95);
+        padding: 5px 16px;
+        border-radius: 20px;
+        box-shadow: 0 2px 10px rgba(93, 58, 26, 0.15);
+        white-space: nowrap;
+        opacity: 0;
+        transform: translateY(6px);
+        transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+        pointer-events: none;
+      }
+      @keyframes hive-breathe {
+        0%,
+        100% {
+          transform: scale(1);
+        }
+        50% {
+          transform: scale(1.03);
+        }
+      }
+
+      /* ============================================
+       MOBILE / TOUCH / REDUCED MOTION
+       ============================================ */
+      @media (hover: none) {
+        .bee-label,
+        .hive-label {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .bee,
+        .cloud,
+        .sun-core,
+        .sun-rays,
+        .hive-link,
+        .buzz-bee {
+          animation: none !important;
+        }
+        .buzz-bee .wing {
+          animation: none !important;
+        }
+        .bee-label,
+        .hive-label {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+      @media (max-width: 768px) {
+        html,
+        body {
+          overflow: auto;
+        }
+        .scene {
+          height: auto;
+          min-height: 100vh;
+          min-height: 100dvh;
+          padding-bottom: 40px;
+        }
+        .site-header {
+          top: 2%;
+        }
+        .title-banner {
+          padding: 10px 28px 8px;
+        }
+        .bee-1 {
+          left: 8%;
+          top: 18%;
+        }
+        .bee-2 {
+          right: 10%;
+          top: 38%;
+        }
+        .bee-3 {
+          left: 50%;
+          top: 14%;
+        }
+        .beekeeper {
+          bottom: 4%;
+        }
+        .beekeeper-placeholder svg {
+          width: 100px;
+          height: auto;
+        }
+        .hive-link {
+          bottom: 16%;
+        }
+        .sun {
+          width: 70px;
+          height: 70px;
+          top: 2%;
+          right: 5%;
+        }
+        .buzz-bee {
+          transform: scale(0.8);
+        }
+      }
+      @media (max-width: 480px) {
+        .bee-1 {
+          left: 5%;
+          top: 16%;
+        }
+        .bee-2 {
+          right: 5%;
+          top: 36%;
+        }
+        .bee-3 {
+          left: 50%;
+          top: 12%;
+        }
+        .bee-body svg {
+          width: 75px;
+          height: 75px;
+        }
+        .hive-link svg {
+          width: 100px;
+          height: 100px;
+        }
+        .beekeeper-placeholder svg {
+          width: 85px;
+          height: auto;
+        }
+        .title-banner {
+          padding: 8px 20px 6px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="scene" id="scene">
+      <!-- Sun with rays -->
+      <div class="sun">
+        <div class="sun-rays"></div>
+        <div class="sun-core"></div>
+      </div>
+
+      <!-- Clouds (SVG for puffier look) -->
+      <div class="cloud cloud-1">
+        <svg
+          width="160"
+          height="90"
+          viewBox="0 -20 160 90"
+          fill="white"
+          xmlns="http://www.w3.org/2000/svg"
+        >
+          <ellipse cx="50" cy="50" rx="50" ry="20" />
+          <ellipse cx="40" cy="35" rx="30" ry="28" />
+          <ellipse cx="80" cy="28" rx="38" ry="32" />
+          <ellipse cx="115" cy="38" rx="32" ry="25" />
+          <ellipse cx="130" cy="50" rx="30" ry="18" />
+        </svg>
+      </div>
+      <div class="cloud cloud-2">
+        <svg
+          width="130"
+          height="70"
+          viewBox="0 -15 130 70"
+          fill="white"
+          xmlns="http://www.w3.org/2000/svg"
+        >
+          <ellipse cx="40" cy="38" rx="40" ry="16" />
+          <ellipse cx="35" cy="24" rx="24" ry="22" />
+          <ellipse cx="65" cy="20" rx="30" ry="25" />
+          <ellipse cx="95" cy="30" rx="25" ry="20" />
+          <ellipse cx="105" cy="40" rx="24" ry="14" />
+        </svg>
+      </div>
+      <div class="cloud cloud-3">
+        <svg
+          width="180"
+          height="95"
+          viewBox="0 -20 180 95"
+          fill="white"
+          xmlns="http://www.w3.org/2000/svg"
+        >
+          <ellipse cx="55" cy="55" rx="55" ry="20" />
+          <ellipse cx="45" cy="36" rx="35" ry="30" />
+          <ellipse cx="90" cy="30" rx="42" ry="34" />
+          <ellipse cx="130" cy="40" rx="35" ry="28" />
+          <ellipse cx="155" cy="52" rx="28" ry="18" />
+        </svg>
+      </div>
+      <div class="cloud cloud-4">
+        <svg
+          width="100"
+          height="55"
+          viewBox="0 -12 100 55"
+          fill="white"
+          xmlns="http://www.w3.org/2000/svg"
+        >
+          <ellipse cx="30" cy="32" rx="30" ry="13" />
+          <ellipse cx="28" cy="18" rx="20" ry="18" />
+          <ellipse cx="55" cy="16" rx="25" ry="20" />
+          <ellipse cx="75" cy="27" rx="22" ry="16" />
+        </svg>
+      </div>
+
+      <!-- ============================================
+       BUZZING BACKGROUND BEES (10 tiny animated bees)
+       ============================================ -->
+      <svg
+        class="buzz-bee buzz-bee-1"
+        viewBox="0 0 30 25"
+        width="22"
+        height="18"
+        xmlns="http://www.w3.org/2000/svg"
+      >
+        <ellipse
+          class="wing"
+          cx="9"
+          cy="8"
+          rx="7"
+          ry="4.5"
+          fill="rgba(255,255,255,0.65)"
+          transform="rotate(-20 9 8)"
+        />
+        <ellipse
+          class="wing wing-r"
+          cx="21"
+          cy="8"
+          rx="7"
+          ry="4.5"
+          fill="rgba(255,255,255,0.65)"
+          transform="rotate(20 21 8)"
+        />
+        <ellipse cx="15" cy="14" rx="8" ry="6.5" fill="#F5C542" />
+        <ellipse cx="15" cy="11" rx="7" ry="1.3" fill="#3B2506" opacity="0.7" />
+        <ellipse
+          cx="15"
+          cy="15.5"
+          rx="7.5"
+          ry="1.3"
+          fill="#3B2506"
+          opacity="0.7"
+        />
+      </svg>
+      <svg
+        class="buzz-bee buzz-bee-2"
+        viewBox="0 0 30 25"
+        width="18"
+        height="15"
+        xmlns="http://www.w3.org/2000/svg"
+      >
+        <ellipse
+          class="wing"
+          cx="9"
+          cy="8"
+          rx="7"
+          ry="4.5"
+          fill="rgba(255,255,255,0.65)"
+          transform="rotate(-20 9 8)"
+        />
+        <ellipse
+          class="wing wing-r"
+          cx="21"
+          cy="8"
+          rx="7"
+          ry="4.5"
+          fill="rgba(255,255,255,0.65)"
+          transform="rotate(20 21 8)"
+        />
+        <ellipse cx="15" cy="14" rx="8" ry="6.5" fill="#F5C542" />
+        <ellipse cx="15" cy="11" rx="7" ry="1.3" fill="#3B2506" opacity="0.7" />
+        <ellipse
+          cx="15"
+          cy="15.5"
+          rx="7.5"
+          ry="1.3"
+          fill="#3B2506"
+          opacity="0.7"
+        />
+      </svg>
+      <svg
+        class="buzz-bee buzz-bee-3"
+        viewBox="0 0 30 25"
+        width="20"
+        height="16"
+        xmlns="http://www.w3.org/2000/svg"
+      >
+        <ellipse
+          class="wing"
+          cx="9"
+          cy="8"
+          rx="7"
+          ry="4.5"
+          fill="rgba(255,255,255,0.65)"
+          transform="rotate(-20 9 8)"
+        />
+        <ellipse
+          class="wing wing-r"
+          cx="21"
+          cy="8"
+          rx="7"
+          ry="4.5"
+          fill="rgba(255,255,255,0.65)"
+          transform="rotate(20 21 8)"
+        />
+        <ellipse cx="15" cy="14" rx="8" ry="6.5" fill="#F5C542" />
+        <ellipse cx="15" cy="11" rx="7" ry="1.3" fill="#3B2506" opacity="0.7" />
+        <ellipse
+          cx="15"
+          cy="15.5"
+          rx="7.5"
+          ry="1.3"
+          fill="#3B2506"
+          opacity="0.7"
+        />
+      </svg>
+      <svg
+        class="buzz-bee buzz-bee-4"
+        viewBox="0 0 30 25"
+        width="16"
+        height="13"
+        xmlns="http://www.w3.org/2000/svg"
+      >
+        <ellipse
+          class="wing"
+          cx="9"
+          cy="8"
+          rx="7"
+          ry="4.5"
+          fill="rgba(255,255,255,0.65)"
+          transform="rotate(-20 9 8)"
+        />
+        <ellipse
+          class="wing wing-r"
+          cx="21"
+          cy="8"
+          rx="7"
+          ry="4.5"
+          fill="rgba(255,255,255,0.65)"
+          transform="rotate(20 21 8)"
+        />
+        <ellipse cx="15" cy="14" rx="8" ry="6.5" fill="#F5C542" />
+        <ellipse cx="15" cy="11" rx="7" ry="1.3" fill="#3B2506" opacity="0.7" />
+        <ellipse
+          cx="15"
+          cy="15.5"
+          rx="7.5"
+          ry="1.3"
+          fill="#3B2506"
+          opacity="0.7"
+        />
+      </svg>
+      <svg
+        class="buzz-bee buzz-bee-5"
+        viewBox="0 0 30 25"
+        width="19"
+        height="15"
+        xmlns="http://www.w3.org/2000/svg"
+      >
+        <ellipse
+          class="wing"
+          cx="9"
+          cy="8"
+          rx="7"
+          ry="4.5"
+          fill="rgba(255,255,255,0.65)"
+          transform="rotate(-20 9 8)"
+        />
+        <ellipse
+          class="wing wing-r"
+          cx="21"
+          cy="8"
+          rx="7"
+          ry="4.5"
+          fill="rgba(255,255,255,0.65)"
+          transform="rotate(20 21 8)"
+        />
+        <ellipse cx="15" cy="14" rx="8" ry="6.5" fill="#F5C542" />
+        <ellipse cx="15" cy="11" rx="7" ry="1.3" fill="#3B2506" opacity="0.7" />
+        <ellipse
+          cx="15"
+          cy="15.5"
+          rx="7.5"
+          ry="1.3"
+          fill="#3B2506"
+          opacity="0.7"
+        />
+      </svg>
+      <svg
+        class="buzz-bee buzz-bee-6"
+        viewBox="0 0 30 25"
+        width="17"
+        height="14"
+        xmlns="http://www.w3.org/2000/svg"
+      >
+        <ellipse
+          class="wing"
+          cx="9"
+          cy="8"
+          rx="7"
+          ry="4.5"
+          fill="rgba(255,255,255,0.65)"
+          transform="rotate(-20 9 8)"
+        />
+        <ellipse
+          class="wing wing-r"
+          cx="21"
+          cy="8"
+          rx="7"
+          ry="4.5"
+          fill="rgba(255,255,255,0.65)"
+          transform="rotate(20 21 8)"
+        />
+        <ellipse cx="15" cy="14" rx="8" ry="6.5" fill="#F5C542" />
+        <ellipse cx="15" cy="11" rx="7" ry="1.3" fill="#3B2506" opacity="0.7" />
+        <ellipse
+          cx="15"
+          cy="15.5"
+          rx="7.5"
+          ry="1.3"
+          fill="#3B2506"
+          opacity="0.7"
+        />
+      </svg>
+      <svg
+        class="buzz-bee buzz-bee-7"
+        viewBox="0 0 30 25"
+        width="15"
+        height="12"
+        xmlns="http://www.w3.org/2000/svg"
+      >
+        <ellipse
+          class="wing"
+          cx="9"
+          cy="8"
+          rx="7"
+          ry="4.5"
+          fill="rgba(255,255,255,0.65)"
+          transform="rotate(-20 9 8)"
+        />
+        <ellipse
+          class="wing wing-r"
+          cx="21"
+          cy="8"
+          rx="7"
+          ry="4.5"
+          fill="rgba(255,255,255,0.65)"
+          transform="rotate(20 21 8)"
+        />
+        <ellipse cx="15" cy="14" rx="8" ry="6.5" fill="#F5C542" />
+        <ellipse cx="15" cy="11" rx="7" ry="1.3" fill="#3B2506" opacity="0.7" />
+        <ellipse
+          cx="15"
+          cy="15.5"
+          rx="7.5"
+          ry="1.3"
+          fill="#3B2506"
+          opacity="0.7"
+        />
+      </svg>
+      <svg
+        class="buzz-bee buzz-bee-8"
+        viewBox="0 0 30 25"
+        width="14"
+        height="11"
+        xmlns="http://www.w3.org/2000/svg"
+      >
+        <ellipse
+          class="wing"
+          cx="9"
+          cy="8"
+          rx="7"
+          ry="4.5"
+          fill="rgba(255,255,255,0.65)"
+          transform="rotate(-20 9 8)"
+        />
+        <ellipse
+          class="wing wing-r"
+          cx="21"
+          cy="8"
+          rx="7"
+          ry="4.5"
+          fill="rgba(255,255,255,0.65)"
+          transform="rotate(20 21 8)"
+        />
+        <ellipse cx="15" cy="14" rx="8" ry="6.5" fill="#F5C542" />
+        <ellipse cx="15" cy="11" rx="7" ry="1.3" fill="#3B2506" opacity="0.7" />
+        <ellipse
+          cx="15"
+          cy="15.5"
+          rx="7.5"
+          ry="1.3"
+          fill="#3B2506"
+          opacity="0.7"
+        />
+      </svg>
+      <svg
+        class="buzz-bee buzz-bee-9"
+        viewBox="0 0 30 25"
+        width="20"
+        height="16"
+        xmlns="http://www.w3.org/2000/svg"
+      >
+        <ellipse
+          class="wing"
+          cx="9"
+          cy="8"
+          rx="7"
+          ry="4.5"
+          fill="rgba(255,255,255,0.65)"
+          transform="rotate(-20 9 8)"
+        />
+        <ellipse
+          class="wing wing-r"
+          cx="21"
+          cy="8"
+          rx="7"
+          ry="4.5"
+          fill="rgba(255,255,255,0.65)"
+          transform="rotate(20 21 8)"
+        />
+        <ellipse cx="15" cy="14" rx="8" ry="6.5" fill="#F5C542" />
+        <ellipse cx="15" cy="11" rx="7" ry="1.3" fill="#3B2506" opacity="0.7" />
+        <ellipse
+          cx="15"
+          cy="15.5"
+          rx="7.5"
+          ry="1.3"
+          fill="#3B2506"
+          opacity="0.7"
+        />
+      </svg>
+      <svg
+        class="buzz-bee buzz-bee-10"
+        viewBox="0 0 30 25"
+        width="16"
+        height="13"
+        xmlns="http://www.w3.org/2000/svg"
+      >
+        <ellipse
+          class="wing"
+          cx="9"
+          cy="8"
+          rx="7"
+          ry="4.5"
+          fill="rgba(255,255,255,0.65)"
+          transform="rotate(-20 9 8)"
+        />
+        <ellipse
+          class="wing wing-r"
+          cx="21"
+          cy="8"
+          rx="7"
+          ry="4.5"
+          fill="rgba(255,255,255,0.65)"
+          transform="rotate(20 21 8)"
+        />
+        <ellipse cx="15" cy="14" rx="8" ry="6.5" fill="#F5C542" />
+        <ellipse cx="15" cy="11" rx="7" ry="1.3" fill="#3B2506" opacity="0.7" />
+        <ellipse
+          cx="15"
+          cy="15.5"
+          rx="7.5"
+          ry="1.3"
+          fill="#3B2506"
+          opacity="0.7"
+        />
+      </svg>
+
+      <!-- ============================================
+       TITLE BANNER
+       ============================================ -->
+      <header class="site-header">
+        <div class="title-banner">
+          <h1>Chicky's Apiary</h1>
+          <p>Social Media Portfolio</p>
+        </div>
+      </header>
+
+      <!-- ============================================
+       CLICKABLE BEE #1 — Campaign 1
+       ============================================ -->
+      <a href="campaign1.html" class="bee bee-1" aria-label="View Campaign 1">
+        <div class="bee-body">
+          <svg
+            viewBox="0 0 100 100"
+            width="95"
+            height="95"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <ellipse
+              cx="30"
+              cy="32"
+              rx="20"
+              ry="13"
+              fill="rgba(255,255,255,0.7)"
+              stroke="rgba(200,220,255,0.4)"
+              stroke-width="0.8"
+              transform="rotate(-25 30 32)"
+            />
+            <ellipse
+              cx="70"
+              cy="32"
+              rx="20"
+              ry="13"
+              fill="rgba(255,255,255,0.7)"
+              stroke="rgba(200,220,255,0.4)"
+              stroke-width="0.8"
+              transform="rotate(25 70 32)"
+            />
+            <ellipse cx="50" cy="55" rx="25" ry="23" fill="#F5C542" />
+            <ellipse
+              cx="50"
+              cy="48"
+              rx="23"
+              ry="4.5"
+              fill="#3B2506"
+              opacity="0.75"
+            />
+            <ellipse
+              cx="50"
+              cy="58"
+              rx="24"
+              ry="4.5"
+              fill="#3B2506"
+              opacity="0.75"
+            />
+            <ellipse
+              cx="50"
+              cy="68"
+              rx="21"
+              ry="3.5"
+              fill="#3B2506"
+              opacity="0.75"
+            />
+            <circle cx="42" cy="42" r="3.5" fill="#3B2506" />
+            <circle cx="58" cy="42" r="3.5" fill="#3B2506" />
+            <circle cx="43" cy="41" r="1.3" fill="white" />
+            <circle cx="59" cy="41" r="1.3" fill="white" />
+            <path
+              d="M 43 50 Q 50 56 57 50"
+              fill="none"
+              stroke="#3B2506"
+              stroke-width="2"
+              stroke-linecap="round"
+            />
+            <path
+              d="M 42 33 Q 38 20 32 16"
+              fill="none"
+              stroke="#3B2506"
+              stroke-width="2"
+              stroke-linecap="round"
+            />
+            <circle cx="32" cy="16" r="3" fill="#3B2506" />
+            <path
+              d="M 58 33 Q 62 20 68 16"
+              fill="none"
+              stroke="#3B2506"
+              stroke-width="2"
+              stroke-linecap="round"
+            />
+            <circle cx="68" cy="16" r="3" fill="#3B2506" />
+            <circle cx="36" cy="50" r="4.5" fill="#F2A0B0" opacity="0.35" />
+            <circle cx="64" cy="50" r="4.5" fill="#F2A0B0" opacity="0.35" />
+            <path d="M 50 78 L 47 84 L 53 84 Z" fill="#D4891C" />
+          </svg>
+        </div>
+        <span class="bee-label">JoLa Bees</span>
+      </a>
+
+      <!-- ============================================
+       CLICKABLE BEE #2 — Campaign 2
+       ============================================ -->
+      <a href="campaign2.html" class="bee bee-2" aria-label="View Campaign 2">
+        <div class="bee-body">
+          <svg
+            viewBox="0 0 100 100"
+            width="95"
+            height="95"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <ellipse
+              cx="30"
+              cy="32"
+              rx="20"
+              ry="13"
+              fill="rgba(255,255,255,0.7)"
+              stroke="rgba(200,220,255,0.4)"
+              stroke-width="0.8"
+              transform="rotate(-25 30 32)"
+            />
+            <ellipse
+              cx="70"
+              cy="32"
+              rx="20"
+              ry="13"
+              fill="rgba(255,255,255,0.7)"
+              stroke="rgba(200,220,255,0.4)"
+              stroke-width="0.8"
+              transform="rotate(25 70 32)"
+            />
+            <ellipse cx="50" cy="55" rx="25" ry="23" fill="#FFD966" />
+            <ellipse
+              cx="50"
+              cy="48"
+              rx="23"
+              ry="4.5"
+              fill="#3B2506"
+              opacity="0.75"
+            />
+            <ellipse
+              cx="50"
+              cy="58"
+              rx="24"
+              ry="4.5"
+              fill="#3B2506"
+              opacity="0.75"
+            />
+            <ellipse
+              cx="50"
+              cy="68"
+              rx="21"
+              ry="3.5"
+              fill="#3B2506"
+              opacity="0.75"
+            />
+            <circle cx="42" cy="42" r="3.5" fill="#3B2506" />
+            <circle cx="58" cy="42" r="3.5" fill="#3B2506" />
+            <circle cx="43" cy="41" r="1.3" fill="white" />
+            <circle cx="59" cy="41" r="1.3" fill="white" />
+            <path
+              d="M 43 50 Q 50 55 57 50"
+              fill="none"
+              stroke="#3B2506"
+              stroke-width="2"
+              stroke-linecap="round"
+            />
+            <path
+              d="M 42 33 Q 36 18 30 15"
+              fill="none"
+              stroke="#3B2506"
+              stroke-width="2"
+              stroke-linecap="round"
+            />
+            <circle cx="30" cy="15" r="3" fill="#3B2506" />
+            <path
+              d="M 58 33 Q 64 18 70 15"
+              fill="none"
+              stroke="#3B2506"
+              stroke-width="2"
+              stroke-linecap="round"
+            />
+            <circle cx="70" cy="15" r="3" fill="#3B2506" />
+            <circle cx="36" cy="50" r="4.5" fill="#F2A0B0" opacity="0.35" />
+            <circle cx="64" cy="50" r="4.5" fill="#F2A0B0" opacity="0.35" />
+            <path d="M 50 78 L 47 84 L 53 84 Z" fill="#D4891C" />
+          </svg>
+        </div>
+        <span class="bee-label">Little Hearts Matter</span>
+      </a>
+
+      <!-- ============================================
+       CLICKABLE BEE #3 — Campaign 3
+       ============================================ -->
+      <a href="campaign3.html" class="bee bee-3" aria-label="View Campaign 3">
+        <div class="bee-body">
+          <svg
+            viewBox="0 0 100 100"
+            width="95"
+            height="95"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <ellipse
+              cx="30"
+              cy="32"
+              rx="20"
+              ry="13"
+              fill="rgba(255,255,255,0.7)"
+              stroke="rgba(200,220,255,0.4)"
+              stroke-width="0.8"
+              transform="rotate(-25 30 32)"
+            />
+            <ellipse
+              cx="70"
+              cy="32"
+              rx="20"
+              ry="13"
+              fill="rgba(255,255,255,0.7)"
+              stroke="rgba(200,220,255,0.4)"
+              stroke-width="0.8"
+              transform="rotate(25 70 32)"
+            />
+            <ellipse cx="50" cy="55" rx="25" ry="23" fill="#FFB347" />
+            <ellipse
+              cx="50"
+              cy="48"
+              rx="23"
+              ry="4.5"
+              fill="#3B2506"
+              opacity="0.75"
+            />
+            <ellipse
+              cx="50"
+              cy="58"
+              rx="24"
+              ry="4.5"
+              fill="#3B2506"
+              opacity="0.75"
+            />
+            <ellipse
+              cx="50"
+              cy="68"
+              rx="21"
+              ry="3.5"
+              fill="#3B2506"
+              opacity="0.75"
+            />
+            <circle cx="42" cy="42" r="3.5" fill="#3B2506" />
+            <circle cx="58" cy="42" r="3.5" fill="#3B2506" />
+            <circle cx="43" cy="41" r="1.3" fill="white" />
+            <circle cx="59" cy="41" r="1.3" fill="white" />
+            <path
+              d="M 44 50 Q 50 54 56 50"
+              fill="none"
+              stroke="#3B2506"
+              stroke-width="2"
+              stroke-linecap="round"
+            />
+            <path
+              d="M 42 33 Q 37 19 31 15"
+              fill="none"
+              stroke="#3B2506"
+              stroke-width="2"
+              stroke-linecap="round"
+            />
+            <circle cx="31" cy="15" r="3" fill="#3B2506" />
+            <path
+              d="M 58 33 Q 63 19 69 15"
+              fill="none"
+              stroke="#3B2506"
+              stroke-width="2"
+              stroke-linecap="round"
+            />
+            <circle cx="69" cy="15" r="3" fill="#3B2506" />
+            <circle cx="36" cy="50" r="4.5" fill="#F2A0B0" opacity="0.35" />
+            <circle cx="64" cy="50" r="4.5" fill="#F2A0B0" opacity="0.35" />
+            <path d="M 50 78 L 47 84 L 53 84 Z" fill="#D4891C" />
+          </svg>
+        </div>
+        <span class="bee-label">Chewy</span>
+      </a>
+
+      <!-- ============================================
+       CLICKABLE HIVE — About Me
+       ============================================ -->
+      <a href="about.html" class="hive-link" aria-label="About Me and Skills">
+        <img
+          src="images/hive.png"
+          alt="About Me - Kawaii beehive"
+          width="170"
+          height="170"
+        />
+      </a>
+
+      <!-- Beekeeper (Canva design) -->
+      <div class="beekeeper">
+        <div class="beekeeper-placeholder">
+          <img
+            src="images/beekeeper.png"
+            alt="Kawaii beekeeper with happy bee"
+            width="180"
+            height="180"
+          />
+        </div>
+      </div>
+    </div>
+
+    <!-- ============================================
+     PARALLAX JS
+     ============================================ -->
+    <script>
+      (function () {
+        "use strict";
+        var scene = document.getElementById("scene");
+        var bees = document.querySelectorAll(".bee");
+        var hive = document.querySelector(".hive-link");
+        var rafId = null;
+        var prefersReducedMotion = window.matchMedia(
+          "(prefers-reduced-motion: reduce)",
+        ).matches;
+        var isTouchDevice = window.matchMedia("(hover: none)").matches;
+
+        if (!prefersReducedMotion && !isTouchDevice) {
+          scene.addEventListener("mousemove", function (e) {
+            if (rafId) return;
+            rafId = requestAnimationFrame(function () {
+              var cx = (e.clientX / window.innerWidth - 0.5) * 2;
+              var cy = (e.clientY / window.innerHeight - 0.5) * 2;
+              bees.forEach(function (bee, i) {
+                var depth = 1.2 + i * 0.6;
+                bee.style.translate =
+                  cx * depth * 8 + "px " + cy * depth * 5 + "px";
+              });
+              if (hive) {
+                hive.style.marginLeft = cx * 0.5 * 4 + "px";
+                hive.style.marginTop = cy * 0.5 * 3 + "px";
+              }
+              rafId = null;
+            });
+          });
+        }
+      })();
+    </script>
+  </body>
+</html>
